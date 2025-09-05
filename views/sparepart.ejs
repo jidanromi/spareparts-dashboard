@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard Sparepart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <meta name="author" content="notgoodsolution" />
+    <link rel="shortcut icon" type="image/png" href="img/ico.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="owlcarousel/assets/owl.carousel.min.css" />
+    <script src="js/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.rawgit.com/aterrien/jQuery-Knob/master/dist/jquery.knob.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="owlcarousel/owl.carousel.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+  </head>
+  <body>
+    <header>
+      <div class="navbar-fixed-top">
+        <div class="container">
+          <table style="width: 100%">
+            <tr>
+              <td style="text-align: left; width: 30%">
+                <img
+                  src="img/aisin-loggo.svg"
+                  style="max-width: 80%"
+                  alt="loggo-aisin"
+                />
+              </td>
+              <td style="text-align: center">
+                <div class="dropdown">
+                  <h1>
+                    DASHBOARD MONITORING <span id="type"><%= data.type %></span>
+                  </h1>
+                </div>
+              </td>
+              <td style="text-align: right; width: 30%">
+                <h2 id="date"></h2>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </header>
+
+    <div style="padding-top: 70px"></div>
+
+    <section>
+      <div class="kpi-cards-container">
+        <div class="kpi-card orange clickable-kpi" data-type="minus">
+          <!-- Orange untuk Minus Stock -->
+          <h3>Minus Stock (Parts)</h3>
+          <p id="minusStockTotal">0</p>
+        </div>
+        <div class="kpi-card red clickable-kpi" data-type="zero">
+          <!-- Merah untuk Zero Stock -->
+          <h3>Zero Stock (Parts)</h3>
+          <p id="zeroStockTotal">0</p>
+        </div>
+        <div class="kpi-card green clickable-kpi" data-type="normal">
+          <!-- Hijau untuk Normal Stock -->
+          <h3>Normal Stock (Parts)</h3>
+          <p id="normalStockTotal">0</p>
+        </div>
+        <div class="kpi-card blue clickable-kpi" data-type="over">
+          <!-- Biru untuk Over Stock -->
+          <h3>Over Stock (Parts)</h3>
+          <p id="overStockTotal">0</p>
+        </div>
+      </div>
+      <div class="chart-knob-container">
+        <div class="chart-section">
+          <div class="radar-chart-container">
+            <h2 style="text-align: center; color: #fff; margin-bottom: 10px">
+              Unit Part Monitoring
+            </h2>
+            <canvas id="radarChart" width="400" height="300"></canvas>
+          </div>
+        </div>
+        <div class="knob-grid">
+          <div class="knob-group">
+            <h3>Clutch Cover</h3>
+            <canvas id="ccDoughnutChart" width="300" height="300"></canvas>
+            <div class="chart-descriptions">
+              <div
+                class="description-item orange clickable-status"
+                data-component="cc"
+                data-type="minus"
+              >
+                MINUS STOCK: <span id="ccMinus">0</span>
+              </div>
+              <div
+                class="description-item red clickable-status"
+                data-component="cc"
+                data-type="zero"
+              >
+                ZERO STOCK: <span id="ccZero">0</span>
+              </div>
+              <div
+                class="description-item green clickable-status"
+                data-component="cc"
+                data-type="normal"
+              >
+                NORMAL STOCK: <span id="ccNormal">0</span>
+              </div>
+              <div
+                class="description-item blue clickable-status"
+                data-component="cc"
+                data-type="over"
+              >
+                OVER STOCK: <span id="ccOver">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="knob-group">
+            <h3>Clutch Disc</h3>
+            <canvas id="cdDoughnutChart" width="150" height="150"></canvas>
+            <div class="chart-descriptions">
+              <div
+                class="description-item orange clickable-status"
+                data-component="cd"
+                data-type="minus"
+              >
+                MINUS STOCK: <span id="cdMinus">0</span>
+              </div>
+              <div
+                class="description-item red clickable-status"
+                data-component="cd"
+                data-type="zero"
+              >
+                ZERO STOCK: <span id="cdZero">0</span>
+              </div>
+              <div
+                class="description-item green clickable-status"
+                data-component="cd"
+                data-type="normal"
+              >
+                NORMAL STOCK: <span id="cdNormal">0</span>
+              </div>
+              <div
+                class="description-item blue clickable-status"
+                data-component="cd"
+                data-type="over"
+              >
+                OVER STOCK: <span id="cdOver">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="knob-group">
+            <h3>Hybrid Part</h3>
+            <canvas id="hvdDoughnutChart" width="150" height="150"></canvas>
+            <div class="chart-descriptions">
+              <div
+                class="description-item orange clickable-status"
+                data-component="hvd"
+                data-type="minus"
+              >
+                MINUS STOCK: <span id="hvdMinus">0</span>
+              </div>
+              <div
+                class="description-item red clickable-status"
+                data-component="hvd"
+                data-type="zero"
+              >
+                ZERO STOCK: <span id="hvdZero">0</span>
+              </div>
+              <div
+                class="description-item green clickable-status"
+                data-component="hvd"
+                data-type="normal"
+              >
+                NORMAL STOCK: <span id="hvdNormal">0</span>
+              </div>
+              <div
+                class="description-item blue clickable-status"
+                data-component="hvd"
+                data-type="over"
+              >
+                OVER STOCK: <span id="hvdOver">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="knob-group">
+            <h3>Intake Manifold</h3>
+            <canvas id="imDoughnutChart" width="150" height="150"></canvas>
+            <div class="chart-descriptions">
+              <div
+                class="description-item orange clickable-status"
+                data-component="im"
+                data-type="minus"
+              >
+                MINUS STOCK: <span id="imMinus">0</span>
+              </div>
+              <div
+                class="description-item red clickable-status"
+                data-component="im"
+                data-type="zero"
+              >
+                ZERO STOCK: <span id="imZero">0</span>
+              </div>
+              <div
+                class="description-item green clickable-status"
+                data-component="im"
+                data-type="normal"
+              >
+                NORMAL STOCK: <span id="imNormal">0</span>
+              </div>
+              <div
+                class="description-item blue clickable-status"
+                data-component="im"
+                data-type="over"
+              >
+                OVER STOCK: <span id="imOver">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Detail Sparepart -->
+    <div id="detailModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modalTitle">Detail Sparepart</h2>
+
+        <!-- Search Input dan Filter -->
+        <div style="display: flex; gap: 10px; margin-bottom: 15px">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari di semua kolom..."
+            class="modal-input"
+          />
+        </div>
+
+        <div class="modal-table-container">
+          <table id="detailTable">
+            <thead>
+              <tr>
+                <th>Part Number</th>
+                <th>Part Name</th>
+                <th>Min Qty</th>
+                <th>Max Qty</th>
+                <th>Actual Qty</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody">
+              <!-- Data akan diisi via JavaScript -->
+            </tbody>
+          </table>
+
+          <!-- Pesan tidak ada data -->
+          <div id="noDataMessage">
+            <div class="no-data-icon">&#128533;</div>
+            <div class="no-data-text">Data tidak ditemukan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      $(function () {
+        $(".knob").knob(); // Inisialisasi jQuery Knob
+      });
+
+      var type = document.getElementById("type").innerHTML;
+      var current = new Date();
+      var future = new Date();
+      future.setTime(future.getTime() + 3600000); //3600000 = 1 hour
+      future.setMinutes(0);
+      future.setSeconds(0);
+
+      var timeout = future.getTime() - current.getTime();
+      setTimeout(function () {
+        window.location.reload(true);
+      }, timeout);
+
+      function formatNumber(num) {
+        return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1,");
+      }
+
+      var socket = io();
+
+      var owl = $(".owl-carousel");
+      owl.owlCarousel({
+        items: 1,
+        loop: true,
+        dots: false,
+        margin: 12,
+        autoplay: true,
+        autoplayTimeout: 8000,
+        autoplayHoverPause: false,
+      });
+
+      // Tambahkan di bagian atas script (sebelum socket.on)
+      let radarChartInstance = null;
+      let ccDoughnutChart = null;
+      let cdDoughnutChart = null;
+      let hvDoughnutChart = null;
+      let imnDoughnutChart = null;
+
+      // Menerima data sparepart dari backend
+      socket.on("data_sparepart_totals", function (data) {
+        // Hitung total untuk setiap kategori
+        const totalMinusStock =
+          data.CC.minusStock +
+          data.CD.minusStock +
+          data.HVD.minusStock +
+          data.IM.minusStock;
+        const totalZeroStock =
+          data.CC.zeroStock +
+          data.CD.zeroStock +
+          data.HVD.zeroStock +
+          data.IM.zeroStock;
+        const totalNormalStock =
+          data.CC.normalStock +
+          data.CD.normalStock +
+          data.HVD.normalStock +
+          data.IM.normalStock;
+        const totalOverStock =
+          data.CC.overStock +
+          data.CD.overStock +
+          data.HVD.overStock +
+          data.IM.overStock;
+
+        // Perbarui nilai di KPI Cards
+        document.getElementById("minusStockTotal").innerText = totalMinusStock;
+        document.getElementById("zeroStockTotal").innerText = totalZeroStock;
+        document.getElementById("normalStockTotal").innerText =
+          totalNormalStock;
+        document.getElementById("overStockTotal").innerText = totalOverStock;
+
+        if (data.CC) {
+          document.getElementById("ccMinus").innerText = data.CC.minusStock;
+          document.getElementById("ccZero").innerText = data.CC.zeroStock;
+          document.getElementById("ccNormal").innerText = data.CC.normalStock;
+          document.getElementById("ccOver").innerText = data.CC.overStock;
+        }
+
+        // Update data untuk Clutch Disc (CD)
+        if (data.CD) {
+          document.getElementById("cdMinus").innerText = data.CD.minusStock;
+          document.getElementById("cdZero").innerText = data.CD.zeroStock;
+          document.getElementById("cdNormal").innerText = data.CD.normalStock;
+          document.getElementById("cdOver").innerText = data.CD.overStock;
+        }
+
+        // Update data untuk Hybrid Part (HVD)
+        if (data.HVD) {
+          document.getElementById("hvdMinus").innerText = data.HVD.minusStock;
+          document.getElementById("hvdZero").innerText = data.HVD.zeroStock;
+          document.getElementById("hvdNormal").innerText = data.HVD.normalStock;
+          document.getElementById("hvdOver").innerText = data.HVD.overStock;
+        }
+
+        // Update data untuk Intake Manifold (IM)
+        if (data.IM) {
+          document.getElementById("imMinus").innerText = data.IM.minusStock;
+          document.getElementById("imZero").innerText = data.IM.zeroStock;
+          document.getElementById("imNormal").innerText = data.IM.normalStock;
+          document.getElementById("imOver").innerText = data.IM.overStock;
+        }
+
+        const barChartCtx = document
+  .getElementById("radarChart")
+  .getContext("2d");
+
+// Hancurkan chart lama jika ada
+if (radarChartInstance) {
+  radarChartInstance.destroy();
+}
+
+// Data untuk Bar Chart dengan warna yang disesuaikan
+const barData = {
+  labels: ["Minus Stock", "Zero Stock", "Normal Stock", "Over Stock"],
+  datasets: [
+    {
+      label: "Total Stock",
+      data: [
+        totalMinusStock,
+        totalZeroStock,
+        totalNormalStock,
+        totalOverStock,
+      ],
+      backgroundColor: [
+        "rgba(220, 53, 69, 0.7)",    // modal-red dengan opacity
+        "rgba(255, 193, 7, 0.7)",     // modal-yellow dengan opacity
+        "rgba(40, 167, 69, 0.7)",     // modal-green dengan opacity
+        "rgba(0, 123, 255, 0.7)",     // modal-blue dengan opacity
+      ],
+      borderColor: [
+        "rgba(220, 53, 69, 1)",       // modal-red solid
+        "rgba(255, 193, 7, 1)",       // modal-yellow solid
+        "rgba(40, 167, 69, 1)",       // modal-green solid
+        "rgba(0, 123, 255, 1)",       // modal-blue solid
+      ],
+      borderWidth: 1,
+    },
+  ],
+};
+
+// Opsi untuk Bar Chart (tetap sama)
+const barOptions = {
+  responsive: true,
+  plugins: {
+    legend: {
+      display: true,
+      position: "top",
+      labels: {
+        color: "#fff",
+        font: {
+          size: 14,
+        },
+      },
+    },
+    tooltip: {
+      callbacks: {
+        label: function (tooltipItem) {
+          return `${tooltipItem.dataset.label}: ${tooltipItem.raw}`;
+        },
+      },
+    },
+  },
+  scales: {
+    x: {
+      grid: {
+        color: "rgba(255, 255, 255, 0.1)",
+      },
+      ticks: {
+        color: "#fff",
+      },
+    },
+    y: {
+      grid: {
+        color: "rgba(255, 255, 255, 0.1)",
+      },
+      ticks: {
+        color: "#fff",
+        beginAtZero: true,
+      },
+    },
+  },
+};
+
+// Inisialisasi Bar Chart
+radarChartInstance = new Chart(barChartCtx, {
+  type: "bar",
+  data: barData,
+  options: barOptions,
+});
+
+        //Warna baru untuk segmen
+        const newColors = ["#388E3C", "#039BE5", "#8D6E63", "#dc3545"];
+
+        // Data untuk Doughnut Chart CC
+        const ccData = [
+          data.CC.minusStock,
+          data.CC.zeroStock,
+          data.CC.normalStock,
+          data.CC.overStock,
+        ];
+        const ccColors = ["#007bff", "#ffa500", "#28a745", "#dc3545"];
+
+        function refreshClutchCover() {
+          const ccCtx = document
+            .getElementById("ccDoughnutChart")
+            .getContext("2d");
+          if (ccDoughnutChart) {
+            ccDoughnutChart.destroy();
+          }
+          fetch("/jumlah-cc")
+            .then((response) => response.json())
+            .then((data) => {
+              const totalCC = data.Jumlah_CC; // Ambil total sparepart dari endpoint
+
+              ccDoughnutChart = new Chart(ccCtx, {
+                type: "doughnut",
+                data: {
+                  labels: ["MINUS", "ZERO", "NORMAL", "OVER"],
+                  datasets: [
+                    {
+                      data: ccData, // Data dummy, ganti dengan data dinamis jika perlu
+                      backgroundColor: [
+                        "#ffa500",
+                        "#dc3545",
+                        "#28a745",
+                        "#007bff",
+                      ],
+                      borderWidth: 1,
+                    },
+                  ],
+                },
+                options: {
+                  responsive: true,
+                  cutout: "70%", // Membuat ruang di tengah
+                  rotation: -90,
+                  circumference: 180,
+                  plugins: {
+                    legend: {
+                      display: false, // Sembunyikan legenda
+                    },
+                    tooltip: {
+                      callbacks: {
+                        label: function (tooltipItem) {
+                          const value = tooltipItem.raw;
+                          const total = tooltipItem.dataset.data.reduce(
+                            (acc, val) => acc + val,
+                            0
+                          );
+                          const percentage = ((value / total) * 100).toFixed(1);
+                          return `${tooltipItem.label}: ${value} (${percentage}%)`;
+                        },
+                      },
+                    },
+                    datalabels: {
+                      display: true, // Aktifkan datalabels
+                      color: "#fff",
+                      font: {
+                        size: 12,
+                        weight: "bold",
+                      },
+                      formatter: function (value, context) {
+                        if (value === 0) {
+                          return ""; // Jangan tampilkan jika nilai 0
+                        }
+                        const total = context.dataset.data.reduce(
+                          (acc, val) => acc + val,
+                          0
+                        );
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${percentage}%`; // Tampilkan persentase
+                      },
+                      anchor: "center",
+                      align: "center",
+                    },
+                    centerText: {
+                      text: `Total: ${totalCC}`, // Tampilkan total sparepart
+                      fontSize: 20,
+                      fontColor: "#fff",
+                    },
+                  },
+                },
+                plugins: [
+                  ChartDataLabels, // Pastikan plugin datalabels terdaftar
+                  {
+                    id: "centerText",
+                    beforeDraw: function (chart) {
+                      const ctx = chart.ctx;
+                      const width = chart.width;
+                      const height = chart.height;
+                      const text = chart.options.plugins.centerText.text;
+                      const fontSize =
+                        chart.options.plugins.centerText.fontSize || 20;
+                      const fontColor =
+                        chart.options.plugins.centerText.fontColor || "#fff";
+
+                      ctx.save();
+                      ctx.font = `${fontSize}px Arial`;
+                      ctx.fillStyle = fontColor;
+                      ctx.textAlign = "center";
+                      ctx.textBaseline = "middle";
+                      ctx.fillText(text, width / 2, height / 1.5); // Posisi teks di tengah
+                      ctx.restore();
+                    },
+                  },
+                ],
+              });
+            })
+            .catch((error) => {
+              console.error("Error fetching total CC:", error);
+            });
+        }
+
+        // Data untuk Doughnut Chart CD
+        const cdData = [
+          data.CD.minusStock,
+          data.CD.zeroStock,
+          data.CD.normalStock,
+          data.CD.overStock,
+        ];
+        const cdColors = ["#007bff", "#ffa500", "#28a745", "#dc3545"];
+
+        function refreshClutchDisc() {
+          const cdCtx = document
+            .getElementById("cdDoughnutChart")
+            .getContext("2d");
+          if (cdDoughnutChart) {
+            cdDoughnutChart.destroy();
+          }
+          fetch("/jumlah-cd")
+            .then((response) => response.json())
+            .then((data) => {
+              const totalCD = data.Jumlah_CD; // Ambil total sparepart dari endpoint
+
+              cdDoughnutChart = new Chart(cdCtx, {
+                type: "doughnut",
+                data: {
+                  labels: ["MINUS", "ZERO", "NORMAL", "OVER"],
+                  datasets: [
+                    {
+                      data: cdData, // Data dummy, ganti dengan data dinamis jika perlu
+                      backgroundColor: [
+                        "#ffa500",
+                        "#dc3545",
+                        "#28a745",
+                        "#007bff",
+                      ],
+                      borderWidth: 1,
+                    },
+                  ],
+                },
+                options: {
+                  responsive: true,
+                  cutout: "70%", // Membuat ruang di tengah
+                  rotation: -90,
+                  circumference: 180,
+                  plugins: {
+                    legend: {
+                      display: false, // Sembunyikan legenda
+                    },
+                    tooltip: {
+                      callbacks: {
+                        label: function (tooltipItem) {
+                          const value = tooltipItem.raw;
+                          const total = tooltipItem.dataset.data.reduce(
+                            (acc, val) => acc + val,
+                            0
+                          );
+                          const percentage = ((value / total) * 100).toFixed(1);
+                          return `${tooltipItem.label}: ${value} (${percentage}%)`;
+                        },
+                      },
+                    },
+                    datalabels: {
+                      display: true, // Aktifkan datalabels
+                      color: "#fff",
+                      font: {
+                        size: 12,
+                        weight: "bold",
+                      },
+                      formatter: function (value, context) {
+                        if (value === 0) {
+                          return ""; // Jangan tampilkan jika nilai 0
+                        }
+                        const total = context.dataset.data.reduce(
+                          (acc, val) => acc + val,
+                          0
+                        );
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${percentage}%`; // Tampilkan persentase
+                      },
+                      anchor: "center",
+                      align: "center",
+                    },
+                    centerText: {
+                      text: `Total: ${totalCD}`, // Tampilkan total sparepart
+                      fontSize: 20,
+                      fontColor: "#fff",
+                    },
+                  },
+                },
+                plugins: [
+                  ChartDataLabels, // Pastikan plugin datalabels terdaftar
+                  {
+                    id: "centerText",
+                    beforeDraw: function (chart) {
+                      const ctx = chart.ctx;
+                      const width = chart.width;
+                      const height = chart.height;
+                      const text = chart.options.plugins.centerText.text;
+                      const fontSize =
+                        chart.options.plugins.centerText.fontSize || 20;
+                      const fontColor =
+                        chart.options.plugins.centerText.fontColor || "#fff";
+
+                      ctx.save();
+                      ctx.font = `${fontSize}px Arial`;
+                      ctx.fillStyle = fontColor;
+                      ctx.textAlign = "center";
+                      ctx.textBaseline = "middle";
+                      ctx.fillText(text, width / 2, height / 1.5); // Posisi teks di tengah
+                      ctx.restore();
+                    },
+                  },
+                ],
+              });
+            })
+            .catch((error) => {
+              console.error("Error fetching total CD:", error);
+            });
+        }
+
+        // Data untuk Doughnut Chart HVD
+        const hvdData = [
+          data.HVD.minusStock,
+          data.HVD.zeroStock,
+          data.HVD.normalStock,
+          data.HVD.overStock,
+        ];
+        const hvdColors = ["#007bff", "#ffa500", "#28a745", "#dc3545"];
+
+        function refreshHybridPart() {
+          const hvdCtx = document
+            .getElementById("hvdDoughnutChart")
+            .getContext("2d");
+          if (hvDoughnutChart) {
+            hvDoughnutChart.destroy();
+          }
+          fetch("/jumlah-hv")
+            .then((response) => response.json())
+            .then((data) => {
+              const totalHVD = data.Jumlah_HVD; // Ambil total sparepart dari endpoint
+
+              hvDoughnutChart = new Chart(hvdCtx, {
+                type: "doughnut",
+                data: {
+                  labels: ["MINUS", "ZERO", "NORMAL", "OVER"],
+                  datasets: [
+                    {
+                      data: hvdData, // Data dummy, ganti dengan data dinamis jika perlu
+                      backgroundColor: [
+                        "#ffa500",
+                        "#dc3545",
+                        "#28a745",
+                        "#007bff",
+                      ],
+                      borderWidth: 1,
+                    },
+                  ],
+                },
+                options: {
+                  responsive: true,
+                  cutout: "70%", // Membuat ruang di tengah
+                  rotation: -90,
+                  circumference: 180,
+                  plugins: {
+                    legend: {
+                      display: false, // Sembunyikan legenda
+                    },
+                    tooltip: {
+                      callbacks: {
+                        label: function (tooltipItem) {
+                          const value = tooltipItem.raw;
+                          const total = tooltipItem.dataset.data.reduce(
+                            (acc, val) => acc + val,
+                            0
+                          );
+                          const percentage = ((value / total) * 100).toFixed(1);
+                          return `${tooltipItem.label}: ${value} (${percentage}%)`;
+                        },
+                      },
+                    },
+                    datalabels: {
+                      display: true, // Aktifkan datalabels
+                      color: "#fff",
+                      font: {
+                        size: 12,
+                        weight: "bold",
+                      },
+                      formatter: function (value, context) {
+                        if (value === 0) {
+                          return ""; // Jangan tampilkan jika nilai 0
+                        }
+                        const total = context.dataset.data.reduce(
+                          (acc, val) => acc + val,
+                          0
+                        );
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${percentage}%`; // Tampilkan persentase
+                      },
+                      anchor: "center",
+                      align: "center",
+                    },
+                    centerText: {
+                      text: `Total: ${totalHVD}`, // Tampilkan total sparepart
+                      fontSize: 20,
+                      fontColor: "#fff",
+                    },
+                  },
+                },
+                plugins: [
+                  ChartDataLabels, // Pastikan plugin datalabels terdaftar
+                  {
+                    id: "centerText",
+                    beforeDraw: function (chart) {
+                      const ctx = chart.ctx;
+                      const width = chart.width;
+                      const height = chart.height;
+                      const text = chart.options.plugins.centerText.text;
+                      const fontSize =
+                        chart.options.plugins.centerText.fontSize || 20;
+                      const fontColor =
+                        chart.options.plugins.centerText.fontColor || "#fff";
+
+                      ctx.save();
+                      ctx.font = `${fontSize}px Arial`;
+                      ctx.fillStyle = fontColor;
+                      ctx.textAlign = "center";
+                      ctx.textBaseline = "middle";
+                      ctx.fillText(text, width / 2, height / 1.5); // Posisi teks di tengah
+                      ctx.restore();
+                    },
+                  },
+                ],
+              });
+            })
+            .catch((error) => {
+              console.error("Error fetching total HVD:", error);
+            });
+        }
+
+        // Data untuk Doughnut Chart IM
+        const imData = [
+          data.IM.minusStock,
+          data.IM.zeroStock,
+          data.IM.normalStock,
+          data.IM.overStock,
+        ];
+        const imColors = ["#007bff", "#ffa500", "#28a745", "#dc3545"];
+
+        function refreshIntakeManifold() {
+          const imCtx = document
+            .getElementById("imDoughnutChart")
+            .getContext("2d");
+          if (imnDoughnutChart) {
+            imnDoughnutChart.destroy();
+          }
+          fetch("/jumlah-im")
+            .then((response) => response.json())
+            .then((data) => {
+              const totalIM = data.Jumlah_IM; // Ambil total sparepart dari endpoint
+
+              imnDoughnutChart = new Chart(imCtx, {
+                type: "doughnut",
+                data: {
+                  labels: ["MINUS", "ZERO", "NORMAL", "OVER"],
+                  datasets: [
+                    {
+                      data: imData, // Data dummy, ganti dengan data dinamis jika perlu
+                      backgroundColor: [
+                        "#ffa500",
+                        "#dc3545",
+                        "#28a745",
+                        "#007bff",
+                      ],
+                      borderWidth: 1,
+                    },
+                  ],
+                },
+                options: {
+                  responsive: true,
+                  cutout: "70%", // Membuat ruang di tengah
+                  rotation: -90,
+                  circumference: 180,
+                  plugins: {
+                    legend: {
+                      display: false, // Sembunyikan legenda
+                    },
+                    tooltip: {
+                      callbacks: {
+                        label: function (tooltipItem) {
+                          const value = tooltipItem.raw;
+                          const total = tooltipItem.dataset.data.reduce(
+                            (acc, val) => acc + val,
+                            0
+                          );
+                          const percentage = ((value / total) * 100).toFixed(1);
+                          return `${tooltipItem.label}: ${value} (${percentage}%)`;
+                        },
+                      },
+                    },
+                    datalabels: {
+                      display: true, // Aktifkan datalabels
+                      color: "#fff",
+                      font: {
+                        size: 12,
+                        weight: "bold",
+                      },
+                      formatter: function (value, context) {
+                        if (value === 0) {
+                          return ""; // Jangan tampilkan jika nilai 0
+                        }
+                        const total = context.dataset.data.reduce(
+                          (acc, val) => acc + val,
+                          0
+                        );
+                        const percentage = ((value / total) * 100).toFixed(1);
+                        return `${percentage}%`; // Tampilkan persentase
+                      },
+                      anchor: "center",
+                      align: "center",
+                    },
+                    centerText: {
+                      text: `Total: ${totalIM}`, // Tampilkan total sparepart
+                      fontSize: 20,
+                      fontColor: "#fff",
+                    },
+                  },
+                },
+                plugins: [
+                  ChartDataLabels, // Pastikan plugin datalabels terdaftar
+                  {
+                    id: "centerText",
+                    beforeDraw: function (chart) {
+                      const ctx = chart.ctx;
+                      const width = chart.width;
+                      const height = chart.height;
+                      const text = chart.options.plugins.centerText.text;
+                      const fontSize =
+                        chart.options.plugins.centerText.fontSize || 20;
+                      const fontColor =
+                        chart.options.plugins.centerText.fontColor || "#fff";
+
+                      ctx.save();
+                      ctx.font = `${fontSize}px Arial`;
+                      ctx.fillStyle = fontColor;
+                      ctx.textAlign = "center";
+                      ctx.textBaseline = "middle";
+                      ctx.fillText(text, width / 2, height / 1.5); // Posisi teks di tengah
+                      ctx.restore();
+                    },
+                  },
+                ],
+              });
+            })
+            .catch((error) => {
+              console.error("Error fetching total Intake:", error);
+            });
+        }
+
+        // Fungsi untuk mereset atau memperbarui chart satu per satu dengan jeda
+        function refreshChartsSequentially() {
+          refreshClutchCover();
+          setTimeout(() => {
+            refreshClutchDisc(); // Refresh Clutch Disc setelah 2 detik
+            setTimeout(() => {
+              refreshHybridPart(); // Refresh Hybrid Part setelah 2 detik
+              setTimeout(() => {
+                refreshIntakeManifold(); // Refresh Intake Manifold setelah 2 detik
+              }, 2000); // Jeda 2 detik untuk Intake Manifold
+            }, 2000); // Jeda 2 detik untuk Hybrid Part
+          }, 2000); // Jeda 2 detik untuk Clutch Disc
+        }
+
+        // Panggil fungsi untuk mulai mereset chart secara bergantian
+        refreshChartsSequentially();
+
+        // Fungsi untuk memperbarui data chart Clutch Cover tanpa menghancurkannya
+        function updateccDoughnutChart(newData) {
+          window.ccDoughnutChart.data.datasets[0].data = newData; // Perbarui data chart
+          window.ccDoughnutChart.update(); // Update chart tanpa menghancurkan
+        }
+
+        // Fungsi untuk memperbarui data chart Clutch Disc tanpa menghancurkannya
+        function updatecdDoughnutChart(newData) {
+          window.cdDoughnutChart.data.datasets[0].data = newData; // Perbarui data chart
+          window.cdDoughnutChart.update(); // Update chart tanpa menghancurkan
+        }
+
+        // Fungsi untuk memperbarui data chart Hybrid Part tanpa menghancurkannya
+        function hvdDoughnutChart(newData) {
+          window.hvdDoughnutChart.data.datasets[0].data = newData; // Perbarui data chart
+          window.hvdDoughnutChart.update(); // Update chart tanpa menghancurkan
+        }
+
+        // Fungsi untuk memperbarui data chart Intake Manifold tanpa menghancurkannya
+        function imDoughnutChart(newData) {
+          window.imDoughnutChart.data.datasets[0].data = newData; // Perbarui data chart
+          window.imDoughnutChart.update(); // Update chart tanpa menghancurkan
+        }
+      });
+
+      // Fungsi untuk klik status (baik dari KPI cards maupun component status)
+      $(document).on("click", ".clickable-status, .clickable-kpi", function () {
+        const isKpiCard = $(this).hasClass("clickable-kpi");
+        const component = isKpiCard ? "all" : $(this).data("component");
+        const type = $(this).data("type");
+        const label = $(this).text().split(":")[0];
+
+        const endpoint = isKpiCard
+          ? `/detail-all-${type}`
+          : `/detail-${component}-${type}`;
+
+        // Tampilkan loading state jika perlu
+        $("#detailTableBody").html(
+          '<tr><td colspan="5">Memuat data...</td></tr>'
+        );
+        $("#noDataMessage").hide();
+
+        fetch(endpoint)
+          .then((res) => {
+            if (!res.ok) throw new Error("Gagal memuat data");
+            return res.json();
+          })
+          .then((data) => {
+            // Sembunyikan pesan tidak ada data terlebih dahulu
+            $("#noDataMessage").hide();
+
+            // Periksa apakah data ada dan tidak kosong
+            const items = Array.isArray(data)
+              ? data
+              : data && Array.isArray(data.data)
+              ? data.data
+              : data && typeof data === "object"
+              ? Object.values(data)
+              : [];
+
+            if (items.length > 0) {
+              // Jika ada data, isi tabel
+              let html = "";
+              items.forEach((item) => {
+                html += `
+            <tr>
+              <td>${item.part_number || "-"}</td>
+              <td>${item.part_name || "-"}</td>
+              <td>${item.min_qty ?? 0}</td>
+              <td>${item.max_qty ?? 0}</td>
+              <td>${item.qty ?? item.actual_qty ?? 0}</td>
+            </tr>`;
+              });
+              $("#detailTableBody").html(html);
+              $("#detailTable").show();
+            } else {
+              // Jika tidak ada data, sembunyikan tabel dan tampilkan pesan
+              $("#detailTable").hide();
+              $("#noDataMessage").show();
+            }
+
+            // Atur judul modal
+            const modalTitle = isKpiCard
+              ? `All Components - ${$(this).find("h3").text()}`
+              : `${component.toUpperCase()} - ${label}`;
+
+            $("#modalTitle")
+              .text(modalTitle)
+              .removeClass("modal-yellow modal-red modal-green modal-blue");
+
+            // Tambahkan class warna sesuai status
+            const colorClass = {
+              minus: "modal-yellow",
+              zero: "modal-red",
+              normal: "modal-green",
+              over: "modal-blue",
+            }[type];
+
+            if (colorClass) {
+              $("#modalTitle").addClass(colorClass);
+            }
+
+            $("#detailModal").show();
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            $("#detailTable").hide();
+            $("#noDataMessage")
+              .text(`Gagal memuat data: ${error.message}`)
+              .show();
+            $("#modalTitle").text("Error");
+            $("#detailModal").show();
+          });
+      });
+
+      // Fungsi untuk filter data
+      function filterPartNumber() {
+        const input = $("#searchPartNumber").val().toUpperCase();
+        const searchBy = $("#searchBy").val();
+        const rows = $("#detailTableBody tr");
+        let hasVisibleRows = false;
+
+        rows.each(function () {
+          const cell = $(this).find(
+            searchBy === "part_number" ? "td:first" : "td:nth-child(2)"
+          );
+          const text = cell.text().toUpperCase();
+          const isMatch = text.includes(input);
+          $(this).toggle(isMatch);
+
+          if (isMatch) hasVisibleRows = true;
+        });
+
+        // Toggle pesan tidak ada data berdasarkan hasil filter
+        if (rows.length > 0) {
+          $("#detailTable").toggle(hasVisibleRows);
+          $("#noDataMessage").toggle(!hasVisibleRows);
+        }
+      }
+
+      // Tutup modal jika klik tombol close (X)
+      $(document).on("click", ".close", function () {
+        $("#detailModal").hide();
+      });
+
+      // Tutup modal jika klik di luar modal
+      $(window).on("click", function (event) {
+        if (event.target === document.getElementById("detailModal")) {
+          $("#detailModal").hide();
+        }
+      });
+
+      function closeModal() {
+        document.getElementById("detailModal").style.display = "none";
+      }
+
+      // Event listener untuk tombol ESC
+      document.addEventListener("keydown", function (event) {
+        const modal = document.getElementById("detailModal");
+        if (event.key === "Escape" && modal.style.display === "block") {
+          closeModal();
+        }
+      });
+
+      function filterPartNumber() {
+        var input = document.getElementById("searchPartNumber");
+        var filter = input.value.toUpperCase();
+        var searchBy = document.getElementById("searchBy").value;
+        var table = document.getElementById("detailTable");
+        var tr = table.getElementsByTagName("tr");
+        var colIdx = searchBy === "part_number" ? 0 : 1; // 0: Part Number, 1: Part Name
+
+        for (var i = 1; i < tr.length; i++) {
+          // mulai dari 1, skip header
+          var td = tr[i].getElementsByTagName("td")[colIdx];
+          if (td) {
+            var txtValue = td.textContent || td.innerText;
+            if (filter === "") {
+              tr[i].style.display = "";
+            } else {
+              tr[i].style.display =
+                txtValue.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+            }
+          }
+        }
+      }
+
+      // Variabel untuk menyimpan data asli
+      let currentData = [];
+
+      // Fungsi untuk membuka modal dengan data
+      function openDetailModal(component, type, title) {
+        const endpoint =
+          component === "all"
+            ? `/detail-all-${type}`
+            : `/detail-${component}-${type}`;
+
+        // Tampilkan loading
+        $("#detailTableBody").html(
+          '<tr><td colspan="6" style="text-align:center">Memuat data...</td></tr>'
+        );
+        $("#noDataMessage").hide();
+        $("#detailModal").show();
+
+        fetch(endpoint)
+          .then((response) => {
+            if (!response.ok) throw new Error("Network response was not ok");
+            return response.json();
+          })
+          .then((data) => {
+            // Simpan data asli untuk pencarian
+            currentData = Array.isArray(data)
+              ? data
+              : data?.data
+              ? data.data
+              : Object.values(data || {});
+
+            renderTableData(currentData);
+            $("#modalTitle").text(title);
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            $("#detailTableBody").html("");
+            $("#noDataMessage")
+              .show()
+              .find(".no-data-text")
+              .text("Gagal memuat data: " + error.message);
+          });
+      }
+
+      // Fungsi untuk merender data ke tabel
+      // Fungsi untuk merender data ke tabel
+      function renderTableData(data, searchTerm = "") {
+        const tableBody = $("#detailTableBody");
+        tableBody.empty();
+
+        if (data.length === 0) {
+          $("#detailTable").hide();
+          $("#noDataMessage").show();
+          return;
+        }
+
+        $("#detailTable").show();
+        $("#noDataMessage").hide();
+
+        data.forEach((item) => {
+          const highlight = (text, field) => {
+            if (!searchTerm || !text) return text;
+            const regex = new RegExp(`(${searchTerm})`, "gi");
+            return text
+              .toString()
+              .replace(regex, '<span class="highlight">$1</span>');
+          };
+
+          const row = `
+            <tr>
+              <td>${highlight(item.part_number || "-", "part_number")}</td>
+              <td>${highlight(item.part_name || "-", "part_name")}</td>
+              <td>${highlight(item.min_qty ?? 0, "min_qty")}</td>
+              <td>${highlight(item.max_qty ?? 0, "max_qty")}</td>
+              <td>${highlight(item.qty ?? item.actual_qty ?? 0, "qty")}</td>
+            </tr>
+          `;
+          tableBody.append(row);
+        });
+      }
+
+      // Fungsi untuk menentukan status stock
+      function getStockStatus(item) {
+        const actual = item.qty ?? item.actual_qty ?? 0;
+        const min = item.min_qty ?? 0;
+
+        if (actual <= 0) return "zero";
+        if (actual < min) return "minus";
+        if (actual > (item.max_qty ?? min * 2)) return "over";
+        return "normal";
+      }
+
+      // Fungsi untuk memfilter data
+      // Fungsi untuk memfilter data
+      function filterData() {
+        const searchTerm = $("#searchInput").val().toLowerCase();
+
+        if (!searchTerm) {
+          renderTableData(currentData);
+          return;
+        }
+
+        const filteredData = currentData.filter((item) => {
+          // Check all relevant fields
+          return (
+            (item.part_number || "").toLowerCase().includes(searchTerm) ||
+            (item.part_name || "").toLowerCase().includes(searchTerm) ||
+            (item.min_qty?.toString() || "").includes(searchTerm) ||
+            (item.max_qty?.toString() || "").includes(searchTerm) ||
+            (
+              item.qty?.toString() ||
+              item.actual_qty?.toString() ||
+              ""
+            ).includes(searchTerm)
+          );
+        });
+
+        renderTableData(filteredData);
+      }
+
+      // Event Listeners
+      $(document).ready(function () {
+        // Klik pada tombol close
+        $(".close").click(function () {
+          $("#detailModal").hide();
+        });
+
+        // Klik di luar modal untuk menutup
+        $(window).click(function (event) {
+          if (event.target === document.getElementById("detailModal")) {
+            $("#detailModal").hide();
+          }
+        });
+
+        // Event untuk pencarian
+        $("#searchInput").on("input", filterData);
+        $("#searchBy").change(filterData);
+
+        // Event untuk klik pada KPI cards atau status
+        $(".clickable-status, .clickable-kpi").click(function () {
+          const isKpiCard = $(this).hasClass("clickable-kpi");
+          const component = isKpiCard ? "all" : $(this).data("component");
+          const type = $(this).data("type");
+          const title = isKpiCard
+            ? `All Components - ${$(this).find("h3").text()}`
+            : `${$(this).data("component").toUpperCase()} - ${
+                $(this).text().split(":")[0]
+              }`;
+
+          openDetailModal(component, type, title);
+        });
+      });
+
+      startTime();
+
+      function startTime() {
+        var today = new Date();
+        var year = today.getFullYear();
+        var month = today.getMonth();
+
+        month = parseInt(month) + 1;
+
+        if (month < 10) {
+          month = "0" + month;
+        }
+        var date = today.getDate();
+        if (date < 10) {
+          date = "0" + date;
+        }
+        var h = today.getHours();
+        var m = today.getMinutes();
+        var s = today.getSeconds();
+        if (h < 10) {
+          h = "0" + h;
+        }
+        if (m < 10) {
+          m = "0" + m;
+        }
+        if (s < 10) {
+          s = "0" + s;
+        }
+        //year + "-" + month + "-" + date + " ~ " +
+        $("#date").html(h + ":" + m + ":" + s);
+        var t = setTimeout(startTime, 500);
+      }
+    </script>
+  </body>
+</html>
